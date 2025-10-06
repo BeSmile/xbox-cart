@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  /*background: linear-gradient(*/
+  /*    to bottom,*/
+  /*    transparent,*/
+  /*    rgb(var(--background-end-rgb))*/
+  /*  )*/
+  /*  rgb(var(--background-start-rgb));*/
+  background-color: #E1E4E5!important;
+}
+
+@layer utilities {
+
+  .borderless {
+    border-width: 0!important;
+    box-shadow: none!important;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* 滚动条整体部分 */
+  .scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: gray gray; /* 滑块和轨道颜色 */
+  }
+
+  /* 为 WebKit 浏览器设置滚动条样式 */
+  .scrollbar::-webkit-scrollbar {
+    width: 8px; /* 垂直滚动条的宽度 */
+    height: 8px; /* 水平滚动条的高度 */
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    background: gray; /* 滚动条轨道颜色 */
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    background-color: gray; /* 滚动条滑块颜色 */
+    border-radius: 20px;
+    border: 2px solid gray; /* 滑块边框 */
+  }
+
+  .multi-line-ellipsis {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3; /* 你想要显示的行数 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

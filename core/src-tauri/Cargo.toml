@@ -1,0 +1,59 @@
+[package]
+name = "app"
+version = "1.1.0"
+#description = "A Tauri App"
+authors = ["smile"]
+license = ""
+edition = "2021"
+rust-version = "1.60"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+xbox = { path = "../../xbox", features = [] }
+tools = { path = "../../tools" }
+serde_json.workspace = true
+serde = { workspace = true, features = ["derive"] }
+tauri = { version = "2", features = [] }
+axum = "0.7.5"
+
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tauri-plugin-http = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-os = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-process = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.2.2", features = [
+    "NSThread",
+] }
+objc2-app-kit = { version = "0.2.2", features = [
+    "NSApplication",
+    "NSDockTile",
+] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-global-shortcut = "2"
+
+[features]
+# this feature is used for production builds or when `devPath` points to the filesystem and the built-in dev server is disabled.
+# If you use cargo directly instead of tauri's cli you can use this feature flag to switch between tauri's `dev` and `build` modes.
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+gold = ["xbox/gold"]
+admin = ["xbox/gold"]
+
+[profile.release]
+strip = true
+opt-level = "z"  # Optimize for size.
+# 以下代码段确保在 Windows 编译时不显示控制台窗口
+[profile.release.build_override]
+rustflags = ["-C", "link-args=-Wl,--subsystem,windows"]
