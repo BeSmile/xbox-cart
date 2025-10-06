@@ -74,13 +74,6 @@ const XboxHome = () => {
         }
     }
 
-    useEffect(() => {
-        toast.success('🦄 加入购物车成功!', {
-            position: 'top-center',
-            autoClose: 1000,
-        })
-    }, [])
-
     return (
         <Layout style={{ height: '100%' }}>
             <Content>
